@@ -1,0 +1,75 @@
+﻿<!--This code was written by Kai-Ann Fletcher-->
+
+@model AZippyFitness.Models.PersonalTrainer;
+
+@{
+    ViewData["Title"] = "Edit this Trainer";
+}
+
+@{
+    Layout = "_Layout";
+}
+
+<h2 class="text-light text-center"> @ViewData["Title"]</h2>
+
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal text-light">
+        <h4>Trainer</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.TrainerId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TrainerLastName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TrainerLastName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TrainerLastName, "", new { @class = "text-danger" })
+            </div>
+        </div><br/><br/>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TrainerFirstName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TrainerFirstName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TrainerFirstName, "", new { @class = "text-danger" })
+            </div>
+        </div><br /><br />
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Gender, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Gender, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Gender, "", new { @class = "text-danger" })
+            </div>
+        </div><br /><br />
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TrainerSpecialties, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TrainerSpecialties, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TrainerSpecialties, "", new { @class = "text-danger" })
+            </div>
+        </div><br /><br />
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TrainerPrimaryLocationId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TrainerPrimaryLocationId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TrainerPrimaryLocationId, "", new { @class = "text-danger" })
+            </div>
+        </div><br /><br />
+
+
+
+        <div class="form-group text-light text-center">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Update" class="btn btn-lg btn-warning text-dark text-center" />
+            </div>
+        </div>
+    </div>
+}
+

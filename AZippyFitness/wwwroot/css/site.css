@@ -1,0 +1,38 @@
+html {
+    font-size: 14px;
+  
+}
+
+@media screen and (max-width: 980px) {
+    body {
+        font-size: 16px;
+        background: url('../images/AZIPPYlogoMINI.png') no-repeat center fixed ;
+        background-color:black;
+    }
+  
+}
+
+@media screen and (min-width: 980px) {
+    body {
+        font-size: 16px;
+        background: url('../images/AZIPPYlogo.png') no-repeat center fixed;
+        background-color: black;
+    }
+}
+
+html  {
+    font-size:14px;
+    position: relative;
+    min-height: 100%;
+    background-size: cover;
+
+}
+
+.c-height{
+    height:340px;
+    
+}
+body {
+  margin-bottom: 60px;
+ 
+}

@@ -1,0 +1,44 @@
+﻿@{
+    /* This View page was coded by AKASHKUMAR PATEL */
+}
+
+@model ClassEnrollee
+
+<div class="container text-white text-center mt-5">
+    <div class="row pb-2">
+        <h2>Add Class Enrollee</h2>
+    </div>
+    <hr />
+
+
+    <form method="post" asp-action="Create" asp-controller="ClassEnrollee">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="ClassSessionId" class="form-label"> Select Class Session</label>
+      
+            <select asp-for="ClassSessionId" asp-items="@(new SelectList(ViewBag.classSession,"ClassSessionId","FitnessClassTitle"))">
+                <option selected >--Select Class Session--</option>
+            </select>
+            <span asp-validation-for="ClassSessionId" class="text-danger"></span>
+            
+        </div>
+        <div class="mb-3">
+            <label asp-for="MemberId" class="form-label">Select Member</label>
+
+            <select asp-for="MemberId" asp-items="@(new SelectList(ViewBag.members,"MemberId","fullname"))">
+               <option selected>--Select Members--</option>
+            </select>
+            <span asp-validation-for="MemberId" class="text-danger"></span>
+        </div>
+      
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    }

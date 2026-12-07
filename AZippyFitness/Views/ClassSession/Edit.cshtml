@@ -1,0 +1,47 @@
+@model AZippyFitness.Models.ClassSession
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 class="text-white">Edit</h1>
+
+<h4 class="text-white">ClassSession</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ClassSessionId" />
+            <div class="form-group">
+                <label asp-for="FitnessClassId" class="control-label">Fitness Class</label>
+                <select asp-for="FitnessClassId" class="form-control" asp-items="@(new SelectList(ViewBag.fitnessClassTitle,"FitnessClassId","FitnessClassTitle"))"></select>
+                <span asp-validation-for="FitnessClassId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClassSessionStartTime" class="control-label"></label>
+                <input asp-for="ClassSessionStartTime" class="form-control" />
+                <span asp-validation-for="ClassSessionStartTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LocationId" class="control-label">Location</label>
+                <select asp-for="LocationId" class="form-control" asp-items="@(new SelectList(ViewBag.locations,"LocationId","LocationCity"))"></select>
+                <span asp-validation-for="LocationId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+<div class="container-fluid text-center">
+    <p>&copy;Khamisha Wilson</p>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

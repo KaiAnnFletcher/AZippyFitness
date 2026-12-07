@@ -1,0 +1,70 @@
+﻿<!--This code was written by Kai-Ann Fletcher-->
+
+@model AZippyFitness.Models.PersonalTrainer;
+
+@{
+    ViewData["Title"] = "Remove Personal Trainer";
+}
+
+@{
+    Layout = "_Layout";
+}
+
+<h2 class="text-light text-center"> @ViewData["Title"]</h2>
+
+<p class="error text-light text-center">@ViewBag.ErrorMessage</p>
+<h3 class="text-light text-center">Are you sure you want to delete this?</h3>
+<div>
+    <h4 class="text-light text-center">Trainer</h4>
+    <hr />
+    <dl class="dl-horizontal text-light text-center">
+        <dt>
+            @Html.DisplayNameFor(model => model.TrainerFirstName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TrainerFirstName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TrainerLastName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TrainerLastName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Gender)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Gender)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TrainerSpecialties)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TrainerSpecialties)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.TrainerPrimaryLocationId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TrainerPrimaryLocationId)
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions text-light text-center">
+            <input type="submit" value="Delete" class="btn btn-lg btn-danger text-light text-center" /> 
+          
+        </div>
+    }
+</div>

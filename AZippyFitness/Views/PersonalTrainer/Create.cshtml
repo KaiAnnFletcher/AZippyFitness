@@ -1,0 +1,61 @@
+﻿<!--This code was written by Kai-Ann Fletcher-->
+
+@model AZippyFitness.Models.PersonalTrainer
+
+@{
+    ViewData["Title"] = "New Personal Trainer";
+}
+
+@{
+    Layout = "_Layout";
+}
+
+<h2 class="text-light text-center">@ViewData["Title"]</h2>
+
+<form asp-controller = "PersonalTrainer" asp-action = "Create" method = "post" class= "form-horizontal text-light" role = "form">
+    <div class= "form-horizontal">
+        <div asp-validation-summary = "All" class= "text-danger"></div>
+
+
+<!--TrainerFirstName-->
+        <label asp-for= "TrainerFirstName" class= "col-md-2 control-label">Trainer First Name</label>
+        <div class= "col-md-10">
+            <input asp-for= "TrainerFirstName" class= "form-control"/>
+            <span asp-validation-for= "TrainerFirstName" class= "text-danger"></span>
+        </div><br/><br/>
+<!--TrainerLastName-->
+        <label asp-for= "TrainerLastName" class= "col-md-2 control-label">Trainer Last Name</label>
+        <div class= "col-md-10">
+            <input asp-for= "TrainerLastName" class= "form-control"/>
+            <span asp-validation-for= "TrainerLastName" class= "text-danger" ></span>
+        </div><br/><br/>
+<!--TrainerGender-->
+        <label asp-for= "Gender" class= "col-md-2 control-label">Gender</label>
+        <div class= "col-md-10">
+            <input asp-for= "Gender" class= "form-control"/>
+            <span asp-validation-for= "Gender" class= "text-danger"></span>
+        </div><br/><br/>
+<!--TrainerSpecialties-->
+        <label asp-for= "TrainerSpecialties" class= "col-md-2 control-label">Trainer Specialties</label>
+        <div class= "col-md-10">
+            <input asp-for= "TrainerSpecialties" class= "form-control"/>
+            <span asp-validation-for= "TrainerSpecialties" class= "text-danger"></span>
+        </div><br/><br/>
+<!--TrainerPrimaryLocationId-->
+        <label asp-for= "TrainerPrimaryLocationId" class= "col-md-2 control-label">Trainer Primary Location Id</label>
+        <div class= "col-md-10" >
+            <input asp-for= "TrainerPrimaryLocationId" class= "form-control"/>
+            <span asp-validation-for= "TrainerPrimaryLocationId" class= "text-danger"></span>
+        </div><br/><br/>
+<!--Create-->
+        <div class="form-group text-light text-center">
+            <div class= "col-md-offset-2 col-md-10 text-light">
+                <input type="submit" value="Create" class="btn btn-primary text-light" />
+            </div>
+        </div>
+    </div>
+
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+</form>

@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Course List";
+}
+<div class="container ">
+    <h2 class="text-white text-center mt-5 mb-3"> We offer following courses at our fitness center</h2>
+    <br />
+
+   
+    <div class="row text-white text-center  fs-4 fw-bold">
+           <div class="col-md-4  d-none d-md-block">
+               <label>Class Number</label>
+           </div>
+            <div class="col-md-4  d-none d-md-block">
+                 <label>Class Title</label>
+           </div>
+            <div class="col-md-4  d-none d-md-block">
+                 <label>Fees</label>
+           </div>
+       </div>   
+        <hr class="text-white" />
+   @foreach (var course in ViewBag.courseList)
+   {
+       <div class="row text-white text-center mb-2 fs-5">
+           <div class="col-md-4">
+             @course.ClassNumber
+           </div>
+            <div class="col-md-4">
+                @course.ClassTitle
+           </div>
+            <div class="col-md-4">
+                $@course.ClassFee
+           </div>
+       </div>     
+   }
+   
+</div>

@@ -1,0 +1,55 @@
+﻿@{
+    /* This View page was coded by AKASHKUMAR PATEL */
+}
+
+
+@model AZippyFitness.Models.ClassEnrollee
+
+@{
+    if(ViewBag.Members==null || ViewBag.FitnessClass==null){
+    <h2 class="text-white">Error Processing Data...!</h2>
+    }
+    else{
+    <h1 class="text-white">Edit</h1>
+
+    <h4 class="text-white">Class Enrollee</h4>
+    <hr />
+    <div class="container text-white">
+        <div class="row">
+            <div class="col-md-4 text-white">
+                <form asp-action="Edit" asp-controller="ClassEnrollee" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="EnrolleeRegistrationId" />
+                    <div class="form-group mb-3">
+                        <label asp-for="ClassSessionId" class="control-label">Class Session</label>
+
+                        <select asp-for="ClassSessionId" class="form-control" asp-items="@(new SelectList(ViewBag.ClassSessionList,"ClassSessionId","FitnessClassTitle"))">
+                          
+                        </select>
+                        <span asp-validation-for="ClassSessionId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="MemberId" class="control-label">Members</label>
+
+                        <select asp-for="MemberId" class="form-control" asp-items="@(new SelectList(ViewBag.MembersList,"MemberId","fullname"))">
+                          
+                        </select>
+                        <span asp-validation-for="MemberId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Update" class="btn btn-primary" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    }
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

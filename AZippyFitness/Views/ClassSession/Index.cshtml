@@ -1,0 +1,52 @@
+@model IEnumerable<AZippyFitness.Models.ClassSession>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="text-white">Class Sessions</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-warning float-end">Create New</a>
+</p>
+<table class="table" style="color:white;">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ClassSessionStartTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FitnessClass)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Location)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ClassSessionStartTime)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FitnessClass.FitnessClassTitle)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Location.LocationCity)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ClassSessionId" class="btn btn-success">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.ClassSessionId" class="btn btn-primary">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ClassSessionId" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="container-fluid text-center">
+    <p>&copy;Khamisha Wilson</p>
+</div>

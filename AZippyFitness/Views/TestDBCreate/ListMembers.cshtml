@@ -1,0 +1,25 @@
+﻿
+
+
+<div class="container pt-5 m-auto">
+    <table class="table table-responsive text-white text-center">
+      <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>City</th>
+          <th>Membership Type Description</th>
+          <th>Membership Status Description</th>
+      </tr>
+      @foreach (var member in ViewBag.MemberList)
+      {
+        <tr>
+            <td>@member.FirstName</td>
+            <td>@member.LastName</td>
+            <td>@member.City</td>
+            <td>@member.MembershipStatusDescription</td>
+            <td>@member.MembershipTypeDescription</td>
+        </tr>
+         
+      }
+    </table>
+</div>

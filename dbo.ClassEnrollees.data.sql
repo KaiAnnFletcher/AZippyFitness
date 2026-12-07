@@ -1,0 +1,1 @@
+﻿DBCC CHECKIDENT ('ClassSessions', RESEED, 0);

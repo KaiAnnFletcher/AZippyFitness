@@ -1,0 +1,63 @@
+﻿@*View Created by Clarissa Ruiz*@
+
+@*FitnessClass View pages created by Clarissa Ruiz *@
+
+@model AZippyFitness.Models.FitnessClass
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1 class="text-white">Add Your Fitness Class To Our Roster:</h1>
+
+<hr />
+<div class="row m-auto">
+    <div class="col-md-4 text-white">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="FitnessClassTitle" class="control-label"></label>
+                <input asp-for="FitnessClassTitle" class="form-control" />
+                <span asp-validation-for="FitnessClassTitle" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FitnessClassDescription" class="control-label"></label>
+                <input asp-for="FitnessClassDescription" class="form-control" />
+                <span asp-validation-for="FitnessClassDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FitnessClassDuration" class="control-label"></label>
+                <input asp-for="FitnessClassDuration" class="form-control" />
+                <span asp-validation-for="FitnessClassDuration" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FitnessClassCaloriesBurnedApprox" class="control-label"></label>
+                <input asp-for="FitnessClassCaloriesBurnedApprox" class="form-control" />
+                <span asp-validation-for="FitnessClassCaloriesBurnedApprox" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FitnessClassMaxEnrollees" class="control-label"></label>
+                <input asp-for="FitnessClassMaxEnrollees" class="form-control" />
+                <span asp-validation-for="FitnessClassMaxEnrollees" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="FitnessClassFee" class="control-label"></label>
+                <input asp-for="FitnessClassFee" class="form-control" />
+                <span asp-validation-for="FitnessClassFee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-lg btn-primary" />
+            </div>
+
+            @ViewBag.message
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+<br /><br /><br /><br />
+<div class="text-white text-center"> Page created by Clarissa Ruiz 2022</div>
